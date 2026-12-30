@@ -1,0 +1,14 @@
+[general]
+host = "0.0.0.0"
+port = 8080
+root = "/public"
+page404 = "/public/404.html"
+# 拡張子ごとの既定のキャッシュは使わず、下で指定する
+cache-control-headers = false
+log-level = "info"
+
+# ファイル名にハッシュが入るものは長くキャッシュする
+[[advanced.headers]]
+source = "/_astro/**"
+[advanced.headers.headers]
+Cache-Control = "public, max-age=31536000, immutable"

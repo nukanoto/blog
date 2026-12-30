@@ -8,12 +8,7 @@ RUN bun install --frozen-lockfile
 COPY . .
 RUN bun run check && bun run test && bun run build
 
-FROM ghcr.io/static-web-server/static-web-server:2.44.4 AS server
-
-# シェルもパッケージ管理もない土台に、静的配信用のサーバーと出力だけを置く
-FROM gcr.io/distroless/static-debian13:nonroot
-COPY --from=server /static-web-server /static-web-server
-COPY sws.toml /etc/sws.toml
-COPY --from=build /app/dist /public
+FROM nginxinc/nginx-unprivileged:stable-alpine-slim
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 8080
-ENTRYPOINT ["/static-web-server", "--config-file", "/etc/sws.toml"]

@@ -58,7 +58,7 @@ export const EXTERNAL_ACCOUNTS = {
 
 ## デプロイ
 
-GitHub Actions（`.github/workflows/publish.yml`）が、型チェック、テスト、ビルドをしてから、distroless の上の [static-web-server](https://static-web-server.net/) で静的ファイルを配るイメージを `ghcr.io/nukanoto/blog` に公開します（linux/amd64 と linux/arm64）。コンテナは非 root で動き、**8080 番**で待ち受けます。
+GitHub Actions（`.github/workflows/publish.yml`）が、型チェック、テスト、ビルドをしてから、nginx で静的ファイルを配るイメージを `ghcr.io/nukanoto/blog` に公開します（linux/amd64 と linux/arm64）。コンテナは非 root で動き、**8080 番**で待ち受けます。
 
 | タグ | 内容 |
 | --- | --- |

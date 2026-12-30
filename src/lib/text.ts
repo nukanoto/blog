@@ -1,4 +1,5 @@
 import { markdownToMdast, mdxToMdast } from "satteri";
+import { figureParts } from "./caption";
 import { standaloneUrl } from "./embed/url";
 import { splitInlineNotes } from "./footnote";
 import { collapseWhitespace, stripHtml } from "./html";
@@ -25,7 +26,7 @@ export function toPlainText(source: string, mdx = false): { text: string; prose:
   const lines = source.split("\n");
 
   const visit = (node: AnyNode, inHeading = false) => {
-    if (SKIPPED.has(node.type)) return;
+    if (SKIPPED.has(node.type) || figureParts(node)) return;
     // prose は概要の自動生成に使うので、コードと見出しを含めない
     const heading = inHeading || node.type === "heading";
     const push = (value: string) => {

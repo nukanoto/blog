@@ -55,6 +55,21 @@
   text-underline-offset: 3px;
 }
 
+.prose figure {
+  margin: 24px 0;
+}
+
+.prose figure img {
+  margin-inline: auto;
+}
+
+.prose figcaption {
+  margin-top: 8px;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
 .prose blockquote {
   margin-inline: 0;
   padding-left: 16px;

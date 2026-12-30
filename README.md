@@ -1,6 +1,6 @@
 # ぬログ
 
-https://blog.nukanoto.net/ のソースです。Astro + SolidJS + CSS Modules で作った静的サイトで、パッケージ管理と実行には [Bun](https://bun.sh/)（1.3.13 で確認）を使います。
+https://blog.nukanoto.net/ のソースです。Astro + SolidJS + CSS Modules で作った静的サイトで、パッケージ管理と実行には [Bun](https://bun.sh/)を使います。
 
 ## コマンド
 
@@ -67,6 +67,8 @@ GitHub Actions（`.github/workflows/publish.yml`）が、型チェック、テ�
 | `latest` | `main` の最新 |
 
 埋め込みと外部媒体の内容はイメージのビルド時に取得します。更新するには、Actions の画面から実行し直してください。
+
+依存関係とベースイメージは [Renovate](https://docs.renovatebot.com/) が更新します（`renovate.json`）。公開から3日たった版の PR を作り、型チェック、テスト、ビルドが通れば自動でマージします。
 
 手元で確かめる場合:
 

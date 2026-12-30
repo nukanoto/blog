@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import satori from "satori";
 import { SITE } from "../config/site";
+import { OG_WIDTH } from "./thumbnail";
 
 const FONT_DIR = "node_modules/@fontsource/noto-sans-jp/files";
 
@@ -55,7 +56,7 @@ const artwork = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" 
 </svg>`;
 const artworkUrl = `data:image/svg+xml;base64,${Buffer.from(artwork).toString("base64")}`;
 
-export async function renderOgImage(title: string, meta: string = SITE.name): Promise<Uint8Array<ArrayBuffer>> {
+export async function renderOgImage(title: string, meta: string = SITE.name, width = OG_WIDTH): Promise<Uint8Array<ArrayBuffer>> {
   fonts ??= [loadFont("latin", "Latin"), loadFont("japanese", "Japanese")];
   // 左の列（幅 660px）に 4 行まで収める
   const length = [...title].length;
@@ -81,5 +82,7 @@ export async function renderOgImage(title: string, meta: string = SITE.name): Pr
     height: 630,
     fonts: await Promise.all(fonts),
   });
-  return new Uint8Array(new Resvg(svg).render().asPng());
+  // レイアウトは 1200x630 のまま、指定の幅で描き出す（OG 画像は Retina 向けに 2 倍）
+  const png = new Resvg(svg, { fitTo: { mode: "width", value: width } }).render().asPng();
+  return new Uint8Array(png);
 }

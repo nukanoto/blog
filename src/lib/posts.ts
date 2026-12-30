@@ -3,6 +3,7 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import { formatDate } from "./date";
 import { getExternalPosts, type ExternalPost } from "./external/fetch";
 import { toPlainText, truncate } from "./text";
+import { generatedImagePath, generatedThumbnail, THUMBNAIL_WIDTHS, type Thumbnail } from "./thumbnail";
 
 export interface Post {
   entry: CollectionEntry<"posts">;
@@ -10,7 +11,9 @@ export interface Post {
   title: string;
   date: Date;
   description: string;
-  thumbnail: string;
+  thumbnail: Thumbnail;
+  /** SNS 向けは対応の広い PNG にする */
+  ogImage: string;
   draft: boolean;
 }
 
@@ -20,7 +23,7 @@ export interface ListItem {
   date: string;
   isoDate: string;
   description: string;
-  thumbnail: string;
+  thumbnail: Thumbnail;
   /** 外部記事のみ。媒体名 */
   source?: string;
   draft?: boolean;
@@ -29,9 +32,18 @@ export interface ListItem {
 async function toPost(entry: CollectionEntry<"posts">): Promise<Post> {
   const { title, date, description, image, draft } = entry.data;
   const plain = toPlainText(entry.body ?? "", entry.filePath?.endsWith(".mdx"));
-  const thumbnail = image
-    ? (await getImage({ src: image, width: 1200, height: 630, fit: "cover", format: "png" })).src
-    : `/og/posts/${entry.id}.png`;
+  const name = `posts/${entry.id}`;
+  let thumbnail = generatedThumbnail(name);
+  let ogImage = generatedImagePath(name);
+  if (image) {
+    const size = { src: image, width: 2400, height: 1260, fit: "cover" } as const;
+    const [responsive, png] = await Promise.all([
+      getImage({ ...size, widths: [...THUMBNAIL_WIDTHS], format: "webp" }),
+      getImage({ ...size, format: "png" }),
+    ]);
+    thumbnail = { src: responsive.src, srcset: responsive.srcSet.attribute };
+    ogImage = png.src;
+  }
   return {
     entry,
     url: `/posts/${entry.id}/`,
@@ -39,6 +51,7 @@ async function toPost(entry: CollectionEntry<"posts">): Promise<Post> {
     date,
     description: description ?? truncate(plain.prose || plain.text, 110),
     thumbnail,
+    ogImage,
     draft,
   };
 }
@@ -75,7 +88,7 @@ export async function getItems(): Promise<ListItem[]> {
     date: formatDate(post.date),
     isoDate: post.date.toISOString(),
     description: truncate(post.description, 110),
-    thumbnail: post.thumbnail ?? `/og/external/${externalImageId(post)}.png`,
+    thumbnail: post.thumbnail ? { src: post.thumbnail } : generatedThumbnail(`external/${externalImageId(post)}`),
     source: post.source,
   }));
   return [...own, ...others].sort((a, b) => b.isoDate.localeCompare(a.isoDate));

@@ -11,25 +11,19 @@ import styles from "./_post.module.css";
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
-  // 新しい順なので、前（古い記事）は i + 1
-  return posts.map((post, i) => ({
-    params: { slug: post.entry.id },
-    props: { post, older: posts[i + 1], newer: posts[i - 1] },
-  }));
+  return posts.map((post) => ({ params: { slug: post.entry.id }, props: { post } }));
 }) satisfies GetStaticPaths;
 
 interface Props {
   post: Post;
-  older?: Post;
-  newer?: Post;
 }
 
-const { post, older, newer } = Astro.props;
+const { post } = Astro.props;
 const { Content, headings } = await render(post.entry);
 const hasToc = buildToc(headings).length > 0;
 ---
 
-<Base title={post.title} description={post.description} image={post.thumbnail} type="article" published={post.date} noindex={post.draft}>
+<Base title={post.title} description={post.description} image={post.ogImage} type="article" published={post.date} noindex={post.draft}>
   <article class={styles.layout}>
     <header class={styles.header}>
       <p class={styles.meta}>
@@ -37,7 +31,8 @@ const hasToc = buildToc(headings).length > 0;
         {post.draft && <span>下書き</span>}
       </p>
       <h1 class={styles.title}>{post.title}</h1>
-      <img class={styles.eyecatch} src={post.thumbnail} alt="" width="1200" height="630" />
+      {/* 自動生成の画像はタイトルの繰り返しになるので、指定した画像だけを出す */}
+      {post.entry.data.image && <img class={styles.eyecatch} {...post.thumbnail} sizes="(min-width: 1060px) 1020px, 100vw" alt="" width="1200" height="630" />}
     </header>
 
     {
@@ -54,24 +49,6 @@ const hasToc = buildToc(headings).length > 0;
     </div>
   </article>
 
-  <nav class={styles.pager} aria-label="前後の記事">
-    {
-      older && (
-        <a class={styles.older} href={older.url}>
-          <span>← 前の記事</span>
-          {older.title}
-        </a>
-      )
-    }
-    {
-      newer && (
-        <a class={styles.newer} href={newer.url}>
-          <span>次の記事 →</span>
-          {newer.title}
-        </a>
-      )
-    }
-  </nav>
   <p class={styles.index}><a href="/">記事の一覧へ</a></p>
 </Base>
 

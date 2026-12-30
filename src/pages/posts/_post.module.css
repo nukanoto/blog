@@ -36,48 +36,8 @@
   padding-top: 36px;
 }
 
-.pager {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 32px;
-  margin-top: 80px;
-}
-
-.pager:empty {
-  display: none;
-}
-
-.pager a {
-  display: grid;
-  align-content: start;
-  gap: 4px;
-  padding-block: 16px;
-  border-top: 1px solid var(--color-border);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.pager a:hover {
-  color: var(--color-text);
-}
-
-.pager span {
-  color: var(--color-text-muted);
-  font-size: 0.8125rem;
-  font-weight: 400;
-}
-
-.older {
-  grid-column: 1;
-}
-
-.newer {
-  grid-column: 2;
-  text-align: right;
-}
-
 .index {
-  margin-top: 40px;
+  margin-top: 72px;
   text-align: center;
   font-size: 0.875rem;
 }
@@ -87,16 +47,17 @@
   text-underline-offset: 4px;
 }
 
-/* 本文の列は一覧と同じ幅のまま、目次は右の余白に出す。
-   幅 0 の列に置いて、はみ出させる。余白が足りない画面では本文の上の折りたたみになる */
-@media (min-width: 1240px) {
+/* タイトルとアイキャッチは全幅、その下を本文と目次に分ける。
+   目次が入らない画面では本文の上の折りたたみになる */
+@media (min-width: 1060px) {
   .layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 0;
+    grid-template-columns: 740px 240px;
+    column-gap: 40px;
   }
 
   .header {
-    grid-area: 1 / 1;
+    grid-area: 1 / 1 / 2 / -1;
   }
 
   .content {
@@ -105,8 +66,6 @@
 
   .toc {
     grid-area: 2 / 2;
-    width: min(260px, (100vw - 840px) / 2 - 40px);
-    margin-left: 24px;
     padding-top: 36px;
   }
 
@@ -116,7 +75,7 @@
   }
 }
 
-@media (max-width: 1239px) {
+@media (max-width: 1059px) {
   .toc {
     margin-top: 24px;
   }
@@ -133,14 +92,5 @@
 
   .eyecatch {
     margin-top: 24px;
-  }
-
-  .pager {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .older,
-  .newer {
-    grid-column: 1;
   }
 }

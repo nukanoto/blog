@@ -1,0 +1,5 @@
+.git
+.github
+.astro
+node_modules
+dist

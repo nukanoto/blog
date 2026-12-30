@@ -1,0 +1,82 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import prose from "../../components/Prose.module.css";
+import Toc from "../../components/Toc";
+import Base from "../../layouts/Base.astro";
+import { formatDate } from "../../lib/date";
+import { getPosts, type Post } from "../../lib/posts";
+import { buildToc } from "../../lib/toc";
+import styles from "./_post.module.css";
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  // 新しい順なので、前（古い記事）は i + 1
+  return posts.map((post, i) => ({
+    params: { slug: post.entry.id },
+    props: { post, older: posts[i + 1], newer: posts[i - 1] },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: Post;
+  older?: Post;
+  newer?: Post;
+}
+
+const { post, older, newer } = Astro.props;
+const { Content, headings } = await render(post.entry);
+const hasToc = buildToc(headings).length > 0;
+---
+
+<Base wide title={post.title} description={post.description} image={post.thumbnail} type="article" published={post.date} noindex={post.draft}>
+  <article class={styles.layout}>
+    <header class={styles.header}>
+      <p class={styles.meta}>
+        <time datetime={post.date.toISOString()}>{formatDate(post.date)}</time>
+        {post.draft && <span>下書き</span>}
+      </p>
+      <h1 class={styles.title}>{post.title}</h1>
+      <img class={styles.eyecatch} src={post.thumbnail} alt="" width="1200" height="630" />
+    </header>
+
+    {
+      hasToc && (
+        <aside class={styles.toc}>
+          <div class={styles.sticky}>
+            <Toc headings={headings} client:load />
+          </div>
+        </aside>
+      )
+    }
+    <div class:list={[styles.content, prose.prose]} data-prose>
+      <Content />
+    </div>
+  </article>
+
+  <nav class={styles.pager} aria-label="前後の記事">
+    {
+      older && (
+        <a class={styles.older} href={older.url}>
+          <span>← 前の記事</span>
+          {older.title}
+        </a>
+      )
+    }
+    {
+      newer && (
+        <a class={styles.newer} href={newer.url}>
+          <span>次の記事 →</span>
+          {newer.title}
+        </a>
+      )
+    }
+  </nav>
+  <p class={styles.index}><a href="/">記事の一覧へ</a></p>
+</Base>
+
+<script>
+  import { enhanceArticle } from "../../scripts/article";
+
+  enhanceArticle(document.querySelector<HTMLElement>("[data-prose]")!);
+</script>

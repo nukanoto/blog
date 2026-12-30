@@ -1,0 +1,77 @@
+---
+import { SITE, LINKS } from "../config/site";
+import "../styles/global.css";
+import styles from "./Base.module.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: "website" | "article";
+  published?: Date;
+  noindex?: boolean;
+  /** 目次を横に置くページは広くする */
+  wide?: boolean;
+}
+
+const {
+  title,
+  description = SITE.description,
+  image = "/og/default.png",
+  type = "website",
+  published,
+  noindex = false,
+  wide = false,
+} = Astro.props;
+const pageTitle = title ? `${title} | ${SITE.name}` : SITE.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = new URL(image, Astro.site);
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (() => {
+        const media = matchMedia("(prefers-color-scheme: dark)");
+        const apply = () => (document.documentElement.dataset.theme = media.matches ? "dark" : "light");
+        apply();
+        media.addEventListener("change", apply);
+      })();
+    </script>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/index.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title ?? SITE.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class={wide ? styles.wide : undefined}>
+    <a class={styles.skip} href="#main">本文へスキップ</a>
+    <header class={styles.header}>
+      <a class={styles.siteName} href="/">{SITE.name}</a>
+      <nav class={styles.nav} aria-label="サイト">
+        {LINKS.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+    </header>
+    <main id="main" class={styles.main} tabindex="-1">
+      <slot />
+    </main>
+    <footer class={styles.footer}>
+      <span>© 2026 nukanoto</span>
+      <a href="/index.xml">RSS</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+---
+import PostList from "../components/PostList.astro";
+import Base from "../layouts/Base.astro";
+import { getItems } from "../lib/posts";
+
+const items = await getItems();
+---
+
+<Base>
+  {items.length ? <PostList items={items} /> : <p>記事はまだありません。</p>}
+</Base>

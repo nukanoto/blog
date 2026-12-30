@@ -1,0 +1,169 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+}
+
+.header {
+  padding-top: 32px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  margin-top: 10px;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin-top: 16px;
+  background: var(--color-text);
+}
+
+.eyecatch {
+  width: 100%;
+  margin-top: 32px;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.toc {
+  min-width: 0;
+}
+
+.content {
+  min-width: 0;
+  padding-top: 36px;
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 32px;
+  margin-top: 80px;
+}
+
+.pager:empty {
+  display: none;
+}
+
+.pager a {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding-block: 16px;
+  border-top: 1px solid var(--color-border);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pager a:hover {
+  color: var(--color-text);
+}
+
+.pager span {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.older {
+  grid-column: 1;
+}
+
+.newer {
+  grid-column: 2;
+  text-align: right;
+}
+
+.index {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.index a {
+  color: var(--color-text);
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 993px) {
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    column-gap: 48px;
+  }
+
+  .header {
+    grid-area: 1 / 1;
+  }
+
+  .content {
+    grid-area: 2 / 1;
+  }
+
+  .toc {
+    grid-area: 2 / 2;
+    padding-top: 36px;
+  }
+
+  .sticky {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+/* 目次の列がない幅では、本文の行が長くなりすぎないようにする */
+@media (max-width: 992px) {
+  .toc {
+    margin-top: 24px;
+  }
+
+  .layout,
+  .pager {
+    width: min(720px, 100%);
+    margin-inline: auto;
+  }
+
+  .pager {
+    margin-top: 72px;
+  }
+}
+
+@media (max-width: 560px) {
+  .header {
+    padding-top: 12px;
+  }
+
+  .title {
+    font-size: 1.625rem;
+  }
+
+  .eyecatch {
+    margin-top: 24px;
+  }
+
+  .pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .older,
+  .newer {
+    grid-column: 1;
+  }
+}

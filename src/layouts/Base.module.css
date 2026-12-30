@@ -12,14 +12,10 @@
   top: 8px;
 }
 
-.wide {
-  --page-width: 1040px;
-}
-
 .header,
 .main,
 .footer {
-  width: min(var(--page-width, 840px), 100% - 40px);
+  width: min(840px, 100% - 40px);
   margin-inline: auto;
 }
 

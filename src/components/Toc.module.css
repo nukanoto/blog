@@ -94,7 +94,7 @@
   padding: 0 8px 10px;
 }
 
-@media (min-width: 993px) {
+@media (min-width: 1240px) {
   .fold {
     display: none;
   }

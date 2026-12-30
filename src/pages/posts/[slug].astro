@@ -29,7 +29,7 @@ const { Content, headings } = await render(post.entry);
 const hasToc = buildToc(headings).length > 0;
 ---
 
-<Base wide title={post.title} description={post.description} image={post.thumbnail} type="article" published={post.date} noindex={post.draft}>
+<Base title={post.title} description={post.description} image={post.thumbnail} type="article" published={post.date} noindex={post.draft}>
   <article class={styles.layout}>
     <header class={styles.header}>
       <p class={styles.meta}>

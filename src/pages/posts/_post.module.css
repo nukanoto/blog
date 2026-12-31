@@ -1,0 +1,111 @@
+.header {
+  padding-top: 32px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  margin-top: 10px;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.eyecatch {
+  width: 100%;
+  margin-top: 32px;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.toc {
+  min-width: 0;
+}
+
+.content {
+  min-width: 0;
+  padding-top: 36px;
+}
+
+/* 一覧へのリンクは中央、共有ボタンは同じ高さの左端 */
+.footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-top: 72px;
+  font-size: 0.875rem;
+}
+
+.index {
+  grid-area: 1 / 2;
+  color: var(--color-text);
+  text-underline-offset: 4px;
+}
+
+.share {
+  grid-area: 1 / 1;
+  justify-self: start;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.share:hover {
+  color: var(--color-text);
+}
+
+/* タイトルとアイキャッチは全幅、その下を本文と目次に分ける。
+   目次が入らない画面では本文の上の折りたたみになる */
+@media (min-width: 1084px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 740px 240px;
+    column-gap: 40px;
+  }
+
+  .header {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+
+  .content {
+    grid-area: 2 / 1;
+  }
+
+  .toc {
+    grid-area: 2 / 2;
+    padding-top: 36px;
+  }
+
+  .sticky {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+@media (max-width: 1083px) {
+  .toc {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .header {
+    padding-top: 12px;
+  }
+
+  .title {
+    font-size: 1.625rem;
+  }
+
+  .eyecatch {
+    margin-top: 24px;
+  }
+}

@@ -1,0 +1,108 @@
+.card {
+  display: none;
+}
+
+.cardTitle {
+  padding-left: 10px;
+  margin-bottom: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* 線や印は使わず、字下げで階層を、薄い背景で現在地を示す */
+.tree {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.tree,
+.sub {
+  padding: 0;
+  list-style: none;
+}
+
+.tree > li {
+  font-weight: 700;
+}
+
+.sub {
+  font-weight: 400;
+}
+
+.text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.tree a {
+  display: block;
+  margin-block: 2px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.sub a {
+  padding-left: 26px;
+}
+
+.tree a:hover {
+  color: var(--color-text);
+}
+
+/* 現在地を示すのは、横に出る目次だけ */
+.card a[aria-current] {
+  background: var(--color-muted-bg);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+/* 狭い画面: 本文の上に置く折りたたみ */
+.fold {
+  border-radius: 8px;
+  background: var(--color-muted-bg);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.chevron {
+  transition: rotate 0.2s;
+}
+
+.fold[open] .chevron {
+  rotate: 180deg;
+}
+
+.foldBody {
+  padding: 0 8px 10px;
+}
+
+@media (min-width: 1084px) {
+  .fold {
+    display: none;
+  }
+
+  .card {
+    display: block;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

@@ -1,0 +1,33 @@
+---
+import type { ListItem } from "../lib/posts";
+import styles from "./PostList.module.css";
+
+interface Props {
+  items: ListItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class={styles.list}>
+  {
+    items.map((item) => (
+      <li>
+        <article class={styles.item}>
+          <img class={styles.thumbnail} {...item.thumbnail} sizes="(min-width: 1084px) 300px, (min-width: 641px) 220px, 100vw" alt="" width="1200" height="630" loading="lazy" decoding="async" />
+          <div>
+            <h2 class={styles.title}>
+              <a href={item.url}>{item.title}</a>
+            </h2>
+            <p class={styles.meta}>
+              {item.draft && <span class={styles.badge}>下書き</span>}
+              {item.source && <span class={styles.badge}>{item.source} ↗</span>}
+              <time datetime={item.isoDate}>{item.date}</time>
+            </p>
+            <p class={styles.description}>{item.description}</p>
+          </div>
+        </article>
+      </li>
+    ))
+  }
+</ul>

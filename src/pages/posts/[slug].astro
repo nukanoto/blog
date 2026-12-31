@@ -1,0 +1,67 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import prose from "../../components/Prose.module.css";
+import Toc from "../../components/Toc";
+import { SITE } from "../../config/site";
+import Base from "../../layouts/Base.astro";
+import { formatDate } from "../../lib/date";
+import { getPosts, type Post } from "../../lib/posts";
+import { buildToc } from "../../lib/toc";
+import styles from "./_post.module.css";
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.entry.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post.entry);
+const hasToc = buildToc(headings).length > 0;
+const shareUrl = `https://x.com/intent/post?${new URLSearchParams({
+  text: `${post.title} | ${SITE.name}`,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+})}`;
+---
+
+<Base title={post.title} description={post.description} image={post.ogImage} type="article" published={post.date} noindex={post.draft}>
+  <article class={styles.layout}>
+    <header class={styles.header}>
+      <p class={styles.meta}>
+        <time datetime={post.date.toISOString()}>{formatDate(post.date)}</time>
+        {post.draft && <span>下書き</span>}
+      </p>
+      <h1 class={styles.title}>{post.title}</h1>
+      {/* 自動生成の画像はタイトルの繰り返しになるので、指定した画像だけを出す */}
+      {post.entry.data.thumbnail && <img class={styles.eyecatch} {...post.thumbnail} sizes="(min-width: 1084px) 1020px, 100vw" alt="" width="1200" height="630" />}
+    </header>
+
+    {
+      hasToc && (
+        <aside class={styles.toc}>
+          <div class={styles.sticky}>
+            <Toc headings={headings} client:load />
+          </div>
+        </aside>
+      )
+    }
+    <div class:list={[styles.content, prose.prose]} data-prose>
+      <Content />
+    </div>
+  </article>
+
+  <div class={styles.footer}>
+    <a class={styles.index} href="/">記事の一覧へ</a>
+    <a class={styles.share} href={shareUrl} target="_blank" rel="noopener noreferrer">X で共有</a>
+  </div>
+</Base>
+
+<script>
+  import { enhanceArticle } from "../../scripts/article";
+
+  enhanceArticle(document.querySelector<HTMLElement>("[data-prose]")!);
+</script>

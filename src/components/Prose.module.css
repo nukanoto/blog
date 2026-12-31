@@ -55,6 +55,11 @@
   text-underline-offset: 3px;
 }
 
+.prose a:hover {
+  text-decoration-color: var(--color-text);
+  text-decoration-thickness: 2px;
+}
+
 .prose figure {
   margin: 24px 0;
 }
@@ -108,7 +113,8 @@
   margin-block: 24px;
 }
 
-.prose [data-embed] iframe {
+/* X のポストは自分で枠を描くので除く */
+.prose [data-embed]:not([data-embed="tweet"]) iframe {
   display: block;
   width: 100%;
   height: auto;
@@ -273,6 +279,14 @@
   border-top: 1px solid var(--color-border);
   color: var(--color-text-muted);
   font-size: 0.875rem;
+}
+
+.prose :global(.footnotes li p) {
+  margin-block: 0;
+}
+
+.prose :global(.footnotes li + li) {
+  margin-top: 4px;
 }
 
 /* 番号は本文も一覧も [1] の形にする */

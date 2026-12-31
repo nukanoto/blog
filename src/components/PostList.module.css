@@ -71,7 +71,7 @@
   font-size: 0.9375rem;
 }
 
-@media (min-width: 1060px) {
+@media (min-width: 1084px) {
   .item {
     grid-template-columns: 300px minmax(0, 1fr);
     gap: 32px;

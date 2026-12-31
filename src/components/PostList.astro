@@ -14,7 +14,7 @@ const { items } = Astro.props;
     items.map((item) => (
       <li>
         <article class={styles.item}>
-          <img class={styles.thumbnail} {...item.thumbnail} sizes="(min-width: 1060px) 300px, (min-width: 641px) 220px, 100vw" alt="" width="1200" height="630" loading="lazy" decoding="async" />
+          <img class={styles.thumbnail} {...item.thumbnail} sizes="(min-width: 1084px) 300px, (min-width: 641px) 220px, 100vw" alt="" width="1200" height="630" loading="lazy" decoding="async" />
           <div>
             <h2 class={styles.title}>
               <a href={item.url}>{item.title}</a>

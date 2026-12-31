@@ -3,6 +3,7 @@ import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
 import prose from "../../components/Prose.module.css";
 import Toc from "../../components/Toc";
+import { SITE } from "../../config/site";
 import Base from "../../layouts/Base.astro";
 import { formatDate } from "../../lib/date";
 import { getPosts, type Post } from "../../lib/posts";
@@ -21,6 +22,10 @@ interface Props {
 const { post } = Astro.props;
 const { Content, headings } = await render(post.entry);
 const hasToc = buildToc(headings).length > 0;
+const shareUrl = `https://x.com/intent/post?${new URLSearchParams({
+  text: `${post.title} | ${SITE.name}`,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+})}`;
 ---
 
 <Base title={post.title} description={post.description} image={post.ogImage} type="article" published={post.date} noindex={post.draft}>
@@ -32,7 +37,7 @@ const hasToc = buildToc(headings).length > 0;
       </p>
       <h1 class={styles.title}>{post.title}</h1>
       {/* 自動生成の画像はタイトルの繰り返しになるので、指定した画像だけを出す */}
-      {post.entry.data.thumbnail && <img class={styles.eyecatch} {...post.thumbnail} sizes="(min-width: 1060px) 1020px, 100vw" alt="" width="1200" height="630" />}
+      {post.entry.data.thumbnail && <img class={styles.eyecatch} {...post.thumbnail} sizes="(min-width: 1084px) 1020px, 100vw" alt="" width="1200" height="630" />}
     </header>
 
     {
@@ -49,7 +54,10 @@ const hasToc = buildToc(headings).length > 0;
     </div>
   </article>
 
-  <p class={styles.index}><a href="/">記事の一覧へ</a></p>
+  <div class={styles.footer}>
+    <a class={styles.index} href="/">記事の一覧へ</a>
+    <a class={styles.share} href={shareUrl} target="_blank" rel="noopener noreferrer">X で共有</a>
+  </div>
 </Base>
 
 <script>

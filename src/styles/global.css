@@ -1,3 +1,17 @@
+/*
+ * 絵文字は Twemoji で表示する。
+ * 数字、©、↩ などが絵文字にならないように、対象の文字を絞る。
+ */
+@font-face {
+  font-family: "Twemoji";
+  src: url("../../node_modules/twemoji-colr-font/twemoji.woff2") format("woff2");
+  font-display: swap;
+  /* 周りの文字と同じ大きさに見えるように合わせる */
+  size-adjust: 108%;
+  unicode-range: U+200D, U+203C, U+2049, U+20E3, U+231A-231B, U+23E9-23FA, U+25FD-25FE, U+2600-27BF,
+    U+2934-2935, U+2B05-2B07, U+2B1B-2B1C, U+2B50, U+2B55, U+FE0F, U+1F000-1FAFF, U+E0020-E007F;
+}
+
 *,
 *::before,
 *::after {
@@ -41,9 +55,9 @@ input {
   --color-text: #16181d;
   --color-text-muted: #5c6164;
   --color-border: #e8ecee;
-  --font-sans: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+  --font-sans: "Twemoji", system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
     "Noto Sans JP", "Noto Sans CJK JP", Meiryo, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono CJK JP", monospace;
+  --font-mono: "Twemoji", ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono CJK JP", monospace;
 }
 
 :root[data-theme="dark"] {

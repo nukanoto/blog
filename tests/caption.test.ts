@@ -16,6 +16,13 @@ describe("caption", () => {
     expect(render("[![a](/a.png)](https://example.com)\n*図*\n")).toContain("<figcaption>図</figcaption>");
   });
 
+  test("続けて並べた画像は 1 つの図にする", () => {
+    const html = render("![a](/a.png)\n![b](/b.png)\n*図*\n");
+    expect(html.match(/<figure>/g)).toHaveLength(1);
+    expect(html.match(/<img/g)).toHaveLength(2);
+    expect(html).toContain("<figcaption>図</figcaption>");
+  });
+
   test("同じ行、空行あり、後ろに文章がある場合は変えない", () => {
     for (const source of ["![a](/a.png) *図*", "![a](/a.png)\n\n*図*", "![a](/a.png)\n*図* の説明"]) {
       expect(render(source)).not.toContain("<figure");

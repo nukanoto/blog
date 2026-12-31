@@ -36,20 +36,35 @@
   padding-top: 36px;
 }
 
-.index {
+/* 一覧へのリンクは中央、共有ボタンは同じ高さの左端 */
+.footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   margin-top: 72px;
-  text-align: center;
   font-size: 0.875rem;
 }
 
-.index a {
+.index {
+  grid-area: 1 / 2;
   color: var(--color-text);
   text-underline-offset: 4px;
 }
 
+.share {
+  grid-area: 1 / 1;
+  justify-self: start;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.share:hover {
+  color: var(--color-text);
+}
+
 /* タイトルとアイキャッチは全幅、その下を本文と目次に分ける。
    目次が入らない画面では本文の上の折りたたみになる */
-@media (min-width: 1060px) {
+@media (min-width: 1084px) {
   .layout {
     display: grid;
     grid-template-columns: 740px 240px;
@@ -75,7 +90,7 @@
   }
 }
 
-@media (max-width: 1059px) {
+@media (max-width: 1083px) {
   .toc {
     margin-top: 24px;
   }

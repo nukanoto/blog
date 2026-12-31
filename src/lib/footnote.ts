@@ -10,11 +10,34 @@ interface Node {
   children?: unknown;
 }
 
+/**
+ * 裸の URL の直後に `]` があると、GFM は `]` 以降も URL に含める。
+ * 対応する `[` のない `]` の手前で、リンクと文章に分ける。
+ */
+function splitAutolink(node: Node & { url?: unknown }): Node[] {
+  const [text, ...others] = (node.children ?? []) as Node[];
+  if (node.type !== "link" || others.length || text?.type !== "text") return [node];
+  const value = String(text.value);
+  if (!String(node.url).startsWith("http") || !value.startsWith("http")) return [node];
+  let depth = 0;
+  for (let i = 0; i < value.length; i++) {
+    if (value[i] === "[") depth++;
+    else if (value[i] === "]" && depth-- === 0) {
+      const url = value.slice(0, i);
+      return [
+        { type: "link", url, children: [{ type: "text", value: url }] } as Node,
+        { type: "text", value: value.slice(i) },
+      ];
+    }
+  }
+  return [node];
+}
+
 /** 段落などの子ノードから `^[…]` を取り出す。閉じていないものは本文のまま残す。 */
 export function splitInlineNotes<T extends Node>(children: readonly T[]): { children: T[]; notes: T[][] } {
   // `^` と `[` が別のテキストノードに分かれることがあるので、先につなげる
   const queue: Node[] = [];
-  for (const child of children) {
+  for (const child of children.flatMap(splitAutolink)) {
     const last = queue.at(-1);
     if (child.type === "text" && last?.type === "text") last.value = `${last.value}${child.value}`;
     else queue.push(child.type === "text" ? { type: "text", value: child.value } : child);

@@ -2,7 +2,7 @@
 
 [![publish](https://github.com/nukanoto/blog/actions/workflows/publish.yml/badge.svg)](https://github.com/nukanoto/blog/actions/workflows/publish.yml)
 
-nukanoto のブログ <https://blog.nukanoto.net/> のソースです。
+nukanoto のブログのソースです。
 
 ## 条件
 
@@ -33,6 +33,7 @@ draft: true           # 省略可
 
 - 脚注は `^[中身]` か `[^1]` で書けます
 - 画像の下の行に `*キャプション*` を書くと、図の説明になります
+- `![説明](パス "=250x")` で、画像の幅を指定できます
 - URL だけの行は埋め込みになります
 
 ## テスト
@@ -41,6 +42,10 @@ draft: true           # 省略可
 bun run check
 bun run test
 ```
+
+## 絵文字
+
+[Twemoji](https://github.com/jdecked/twemoji) を使っています。画像のライセンスは CC-BY 4.0 です。
 
 ## デプロイ
 

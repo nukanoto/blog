@@ -15,12 +15,12 @@
 .header,
 .main,
 .footer {
-  width: min(740px, 100% - 40px);
+  width: min(740px, 100% - 64px);
   margin-inline: auto;
 }
 
 /* 広い画面は「本文 740 + 間 40 + 目次 240px」の幅にする。どのページも左右の端が揃う */
-@media (min-width: 1060px) {
+@media (min-width: 1084px) {
   .header,
   .main,
   .footer {

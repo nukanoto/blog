@@ -37,12 +37,13 @@ async function toPost(entry: CollectionEntry<"posts">): Promise<Post> {
   let ogImage = generatedImagePath(name);
   if (custom) {
     const size = { src: custom, width: 2400, height: 1260, fit: "cover" } as const;
-    const [responsive, png] = await Promise.all([
+    const [responsive, og] = await Promise.all([
       getImage({ ...size, widths: [...THUMBNAIL_WIDTHS], format: "webp" }),
-      getImage({ ...size, format: "png" }),
+      // 写真は PNG だと X の上限（5MB）を超えることがあるので JPEG にする
+      getImage({ ...size, format: "jpeg", quality: 85 }),
     ]);
     thumbnail = { src: responsive.src, srcset: responsive.srcSet.attribute };
-    ogImage = png.src;
+    ogImage = og.src;
   }
   return {
     entry,

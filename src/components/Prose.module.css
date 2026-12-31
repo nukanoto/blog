@@ -1,4 +1,6 @@
 .prose {
+  /* 脚注のポップアップの位置の基準 */
+  position: relative;
   font-size: 1rem;
   line-height: 1.95;
 }
@@ -16,22 +18,22 @@
 }
 
 .prose h1 {
-  margin-block: 56px 20px;
+  margin-block: 40px 16px;
   font-size: 1.625rem;
 }
 
 .prose h2 {
-  margin-block: 56px 20px;
+  margin-block: 40px 16px;
   font-size: 1.5rem;
 }
 
 .prose h3 {
-  margin-block: 40px 14px;
+  margin-block: 28px 12px;
   font-size: 1.1875rem;
 }
 
 .prose h4 {
-  margin-block: 28px 10px;
+  margin-block: 24px 10px;
   font-size: 1rem;
 }
 
@@ -316,6 +318,25 @@
 .prose :global([data-footnote-backref]) {
   font-family: var(--font-mono);
   text-decoration: none;
+}
+
+/* 番号にホバーしたときに出す内容（src/scripts/footnote-popup.ts） */
+.prose .footnotePopup {
+  position: absolute;
+  z-index: 1;
+  width: max-content;
+  max-width: min(360px, 100%);
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.prose .footnotePopup p {
+  margin: 0;
 }
 
 /* 画面には出さず、読み上げる */

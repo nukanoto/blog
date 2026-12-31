@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import satori from "satori";
 import { SITE } from "../config/site";
+import { twemojiName } from "./emoji";
 import { OG_WIDTH } from "./thumbnail";
 
 const FONT_DIR = "node_modules/@fontsource/noto-sans-jp/files";
@@ -15,6 +16,15 @@ const loadFont = async (subset: "latin" | "japanese", name: string) => ({
 });
 
 let fonts: ReturnType<typeof loadFont>[] | undefined;
+
+const EMOJI_DIR = "node_modules/@twemoji/svg";
+
+/** satori がフォントで描けない絵文字に、Twemoji の画像を渡す。該当がなければ文字のまま */
+const loadEmoji = async (code: string, segment: string) => {
+  if (code !== "emoji") return [];
+  const svg = await readFile(resolve(EMOJI_DIR, `${twemojiName(segment)}.svg`)).catch(() => undefined);
+  return svg ? `data:image/svg+xml;base64,${svg.toString("base64")}` : [];
+};
 
 const box = (style: Record<string, unknown>, children: unknown) => ({
   type: "div",
@@ -81,6 +91,7 @@ export async function renderOgImage(title: string, meta: string = SITE.name, wid
     width: 1200,
     height: 630,
     fonts: await Promise.all(fonts),
+    loadAdditionalAsset: loadEmoji,
   });
   // レイアウトは 1200x630 のまま、指定の幅で描き出す（OG 画像は Retina 向けに 2 倍）
   const png = new Resvg(svg, { fitTo: { mode: "width", value: width } }).render().asPng();

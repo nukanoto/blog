@@ -16,6 +16,13 @@ describe("inline footnote", () => {
     expect(html).not.toContain("^[");
   });
 
+  test("裸の URL の直後で閉じられる", () => {
+    const html = render("甲^[参考: https://example.com/a/1]。\n");
+    expect(html).toContain('<a href="https://example.com/a/1">https://example.com/a/1</a>');
+    expect(html).toContain("甲<sup>");
+    expect(html).not.toContain("^[");
+  });
+
   test("コードの中と閉じていないものは変換しない", () => {
     const html = render("`^[code]` と ^[閉じていない\n\n```\n^[block]\n```\n");
     expect(html).not.toContain("data-footnote");

@@ -1,5 +1,6 @@
 /** 記事本文に、コードのコピーボタンと見出しのリンクを足す */
 import prose from "../components/Prose.module.css";
+import { addFootnotePopups } from "./footnote-popup";
 
 const icon = (paths: string) =>
   `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
@@ -74,6 +75,7 @@ function loadTweets(body: HTMLElement) {
 
 export function enhanceArticle(body: HTMLElement) {
   loadTweets(body);
+  addFootnotePopups(body);
   body.querySelectorAll("pre").forEach(addCopyButton);
   // 脚注の欄の見出しは画面に出さないので除く
   body.querySelectorAll<HTMLElement>(":is(h2, h3)[id]:not(#footnote-label)").forEach(linkHeading);

@@ -23,10 +23,12 @@
     "fast-xml-parser": "^5.12.2",
     "satori": "^0.67.2",
     "satteri": "0.11.7",
-    "solid-js": "^2.0.6"
+    "solid-js": "^2.0.6",
+    "twemoji-colr-font": "15"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@twemoji/svg": "15",
     "@types/bun": "^1.5.0",
     "@types/node": "^26.6.12",
     "typescript": "^6.0.3"

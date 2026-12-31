@@ -9,6 +9,6 @@ COPY . .
 RUN bun run check && bun run test && bun run build
 
 FROM nginx/nginx-unprivileged:mainline-alpine-slim@sha256:cc3bcf44f7965b903393e26c316d84b253471d26e62a85cb9c99d27e6f5a547c
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 8080

@@ -17,14 +17,16 @@ bun run dev
 
 ## 記事の書き方
 
-`src/content/posts/` に `.md` か `.mdx` を置きます。
+`src/content/posts/` に `.md` か `.mdx` を置きます。ファイル名が記事の id になります。
+
+画像は `src/content/posts/assets/<記事id>/` に置き、`![説明](./assets/<記事id>/photo.png)` のように参照します。
 
 ```md
 ---
 title: "タイトル"
 date: 2026-01-01T12:00:00+09:00
 description: "概要"   # 省略可
-thumbnail: ./hello.png # 省略可
+thumbnail: ./assets/hello/thumb.png # 省略可
 draft: true           # 省略可
 ---
 ```

@@ -275,6 +275,30 @@
   font-size: 0.875rem;
 }
 
+/* 番号は本文も一覧も [1] の形にする */
+.prose :global([data-footnote-ref])::before {
+  content: "[";
+}
+
+.prose :global([data-footnote-ref])::after {
+  content: "]";
+}
+
+.prose :global(.footnotes ol) {
+  list-style: none;
+}
+
+.prose :global(.footnotes ol > li) {
+  position: relative;
+}
+
+.prose :global(.footnotes ol > li)::before {
+  content: "[" counter(list-item) "]";
+  position: absolute;
+  right: calc(100% + 8px);
+  white-space: nowrap;
+}
+
 .prose :global([data-footnote-backref]) {
   font-family: var(--font-mono);
   text-decoration: none;

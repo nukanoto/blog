@@ -30,13 +30,13 @@ export interface ListItem {
 }
 
 async function toPost(entry: CollectionEntry<"posts">): Promise<Post> {
-  const { title, date, description, image, draft } = entry.data;
+  const { title, date, description, thumbnail: custom, draft } = entry.data;
   const plain = toPlainText(entry.body ?? "", entry.filePath?.endsWith(".mdx"));
   const name = `posts/${entry.id}`;
   let thumbnail = generatedThumbnail(name);
   let ogImage = generatedImagePath(name);
-  if (image) {
-    const size = { src: image, width: 2400, height: 1260, fit: "cover" } as const;
+  if (custom) {
+    const size = { src: custom, width: 2400, height: 1260, fit: "cover" } as const;
     const [responsive, png] = await Promise.all([
       getImage({ ...size, widths: [...THUMBNAIL_WIDTHS], format: "webp" }),
       getImage({ ...size, format: "png" }),

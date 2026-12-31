@@ -32,7 +32,7 @@ const hasToc = buildToc(headings).length > 0;
       </p>
       <h1 class={styles.title}>{post.title}</h1>
       {/* 自動生成の画像はタイトルの繰り返しになるので、指定した画像だけを出す */}
-      {post.entry.data.image && <img class={styles.eyecatch} {...post.thumbnail} sizes="(min-width: 1060px) 1020px, 100vw" alt="" width="1200" height="630" />}
+      {post.entry.data.thumbnail && <img class={styles.eyecatch} {...post.thumbnail} sizes="(min-width: 1060px) 1020px, 100vw" alt="" width="1200" height="630" />}
     </header>
 
     {

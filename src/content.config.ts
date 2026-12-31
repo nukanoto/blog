@@ -11,7 +11,7 @@ const posts = defineCollection({
       /** 省略すると本文の冒頭を使う */
       description: z.string().optional(),
       /** サムネイル兼 OG 画像（記事ファイルからの相対パス）。省略するとタイトルから生成する */
-      image: image().optional(),
+      thumbnail: image().optional(),
       draft: z.boolean().default(false),
     }),
 });

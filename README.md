@@ -24,7 +24,7 @@ bun run dev
 title: "タイトル"
 date: 2026-01-01T12:00:00+09:00
 description: "概要"   # 省略可
-image: ./hello.png    # 省略可
+thumbnail: ./hello.png # 省略可
 draft: true           # 省略可
 ---
 ```

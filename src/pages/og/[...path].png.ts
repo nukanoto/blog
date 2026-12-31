@@ -24,7 +24,7 @@ export const getStaticPaths = (async () => {
   return [
     { params: { path: "default" }, props: { title: SITE.name, meta: SITE.description, width: OG_WIDTH } },
     ...posts
-      .filter((post) => !post.entry.data.image)
+      .filter((post) => !post.entry.data.thumbnail)
       .flatMap((post) => sizes(`posts/${post.entry.id}`, post.title, `${SITE.name} ・ ${formatDate(post.date)}`)),
     ...external
       .filter((post) => !post.thumbnail)

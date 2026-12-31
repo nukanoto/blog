@@ -61,7 +61,19 @@ function linkHeading(heading: HTMLElement) {
   heading.append(anchor);
 }
 
+/** X のポストがあるページでだけ、X のスクリプトを読み込む */
+function loadTweets(body: HTMLElement) {
+  const tweets = body.querySelectorAll<HTMLElement>(".twitter-tweet");
+  if (!tweets.length) return;
+  tweets.forEach((tweet) => (tweet.dataset.theme = document.documentElement.dataset.theme));
+  const script = document.createElement("script");
+  script.src = "https://platform.twitter.com/widgets.js";
+  script.async = true;
+  document.head.append(script);
+}
+
 export function enhanceArticle(body: HTMLElement) {
+  loadTweets(body);
   body.querySelectorAll("pre").forEach(addCopyButton);
   // 脚注の欄の見出しは画面に出さないので除く
   body.querySelectorAll<HTMLElement>(":is(h2, h3)[id]:not(#footnote-label)").forEach(linkHeading);

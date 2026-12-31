@@ -19,6 +19,7 @@ export function standaloneUrl(paragraph: Positioned, lines: string[]): string | 
 export type EmbedTarget =
   | { kind: "youtube"; src: string }
   | { kind: "speakerdeck" }
+  | { kind: "tweet"; href: string }
   | { kind: "card" };
 
 /** `90` `90s` `1m30s` のような開始位置を秒にする */
@@ -43,6 +44,11 @@ export function classifyUrl(value: string): EmbedTarget {
   // /ユーザー/スライド の形だけがスライドのページ
   if (host === "speakerdeck.com" && /^\/(?!player\/)[^/]+\/[^/]+\/?$/.test(url.pathname)) {
     return { kind: "speakerdeck" };
+  }
+  const tweet = url.pathname.match(/^\/(\w+)\/status\/(\d+)\/?$/);
+  if (tweet && (host === "x.com" || host === "twitter.com" || host === "mobile.twitter.com")) {
+    // 共有時に付くクエリは落とす
+    return { kind: "tweet", href: `https://twitter.com/${tweet[1]}/status/${tweet[2]}` };
   }
   return { kind: "card" };
 }

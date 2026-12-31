@@ -1,7 +1,7 @@
 export const SITE = {
   name: "ぬログ",
   url: "https://blog.nukanoto.net",
-  description: "nukanoto の技術ブログ",
+  description: "nukanoto のブログ",
   lang: "ja",
 } as const;
 

@@ -1,6 +1,6 @@
 /** URL だけの段落を、リンクカードか埋め込みプレーヤーにする Sätteri プラグイン。 */
 import { defineMdastPlugin } from "satteri";
-import { fetchPage, fetchSpeakerDeck, type PageInfo, type Player } from "./fetch";
+import { fetchPage, fetchSpeakerDeck, fetchTweet, type PageInfo, type Player, type Tweet } from "./fetch";
 import { classifyUrl, standaloneUrl } from "./url";
 
 /** `data.hName` で任意の要素になる mdast ノード。文字列は変換時にエスケープされる */
@@ -55,6 +55,20 @@ function frame(kind: "youtube" | "speakerdeck", { src, title, width, height }: P
   );
 }
 
+/** 記事を開いたときに X のスクリプトが置き換える（src/scripts/article.ts） */
+function tweet(href: string, { text: body, author }: Tweet): Node {
+  return element(
+    "div",
+    { "data-embed": "tweet" },
+    element(
+      "blockquote",
+      { className: "twitter-tweet", "data-dnt": "true", "data-align": "center" },
+      element("p", {}, text(body)),
+      element("a", { href }, text(`${author} のポスト`)),
+    ),
+  );
+}
+
 async function build(url: string): Promise<Node> {
   const target = classifyUrl(url);
   if (target.kind === "youtube") {
@@ -62,6 +76,7 @@ async function build(url: string): Promise<Node> {
   }
   try {
     if (target.kind === "speakerdeck") return frame("speakerdeck", await fetchSpeakerDeck(url));
+    if (target.kind === "tweet") return tweet(target.href, await fetchTweet(target.href));
     return card(url, await fetchPage(url));
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);

@@ -1,4 +1,4 @@
-import { collapseWhitespace, decodeEntities } from "../html";
+import { collapseWhitespace, decodeEntities, stripHtml } from "../html";
 import { httpUrl } from "../url";
 
 export type Fetcher = (url: string, init?: RequestInit) => Promise<Response>;
@@ -106,4 +106,19 @@ export async function fetchSpeakerDeck(url: string, fetcher: Fetcher = fetch): P
     width: Number(data.width) || 16,
     height: Number(data.height) || 9,
   };
+}
+
+export interface Tweet {
+  text: string;
+  author: string;
+}
+
+/** X のポストの本文。スクリプトが動かないときに表示する分をビルド時に取っておく */
+export async function fetchTweet(href: string, fetcher: Fetcher = fetch): Promise<Tweet> {
+  const response = await request(`https://publish.x.com/oembed?omit_script=1&url=${encodeURIComponent(href)}`, fetcher);
+  const data = (await response.json()) as { author_name?: unknown; html?: unknown };
+  const body = String(data.html).match(/<p\b[^>]*>([\s\S]*?)<\/p>/)?.[1];
+  const text = body && collapseWhitespace(stripHtml(body));
+  if (!text || typeof data.author_name !== "string") throw new Error("ポストの本文が見つかりません");
+  return { text, author: data.author_name };
 }

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { markdownToHtml, mdxToJs } from "satteri";
-import { fetchPage, fetchSpeakerDeck, parsePage } from "../src/lib/embed/fetch";
+import { fetchPage, fetchSpeakerDeck, fetchTweet, parsePage } from "../src/lib/embed/fetch";
 import { card, embedPlugin } from "../src/lib/embed/plugin";
 import { classifyUrl } from "../src/lib/embed/url";
 import { toPlainText } from "../src/lib/text";
@@ -17,8 +17,15 @@ describe("classifyUrl", () => {
     expect(classifyUrl("https://speakerdeck.com/user").kind).toBe("card");
   });
 
+  test("X のポストは twitter.com の URL に揃える", () => {
+    const href = "https://twitter.com/jack/status/20";
+    for (const url of [href, "https://x.com/jack/status/20?s=20"]) {
+      expect(classifyUrl(url)).toEqual({ kind: "tweet", href });
+    }
+  });
+
   test("ほかはリンクカード", () => {
-    for (const url of ["https://x.com/a/status/1", "https://youtube.com/watch?v=short", "https://notyoutu.be/aqz-KE-bpKQ"]) {
+    for (const url of ["https://x.com/a", "https://youtube.com/watch?v=short", "https://notyoutu.be/aqz-KE-bpKQ"]) {
       expect(classifyUrl(url).kind).toBe("card");
     }
   });
@@ -75,6 +82,14 @@ describe("取得", () => {
       height: 399,
     });
     expect(fetchSpeakerDeck("https://speakerdeck.com/u/d", respond("https://evil.example/"))).rejects.toThrow();
+  });
+});
+
+describe("X のポスト", () => {
+  test("oEmbed から本文と投稿者を取り出す", async () => {
+    const html = '<blockquote><p lang="en">a &amp; b<br>c</p>&mdash; n <a href="x">date</a></blockquote>';
+    const tweet = await fetchTweet("https://twitter.com/a/status/1", async () => Response.json({ author_name: "n", html }));
+    expect(tweet).toEqual({ text: "a & b c", author: "n" });
   });
 });
 
